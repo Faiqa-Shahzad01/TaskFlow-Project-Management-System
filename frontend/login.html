@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081225">
+  <meta name="description" content="TaskFlow helps you plan work, manage priorities, and make progress with clarity.">
+  <title>TaskFlow — Your work, in flow</title>
+  <link rel="icon" type="image/png" href="/static/taskflow-logo.png">
+  <link rel="stylesheet" href="/static/login.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="auth-shell">
+    <section class="story-panel" aria-label="TaskFlow introduction">
+      <div class="brand-lockup">
+        <img src="/static/taskflow-logo.png" alt="TaskFlow logo" class="brand-mark">
+        <div><span class="brand-name">TaskFlow</span><span class="brand-caption">PLAN WITH PURPOSE</span></div>
+      </div>
+      <div class="story-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A CLEARER WAY TO WORK</div>
+        <h1>Bring your work<br>into <span>focus.</span></h1>
+        <p>One calm workspace for the tasks that move your day forward. Organise priorities, protect your time, and see progress take shape.</p>
+      </div>
+      <div class="story-points">
+        <div class="story-point"><span class="point-icon">↗</span><div><strong>See the next step</strong><small>Make priorities feel manageable.</small></div></div>
+        <div class="story-point"><span class="point-icon">▦</span><div><strong>Keep momentum visible</strong><small>Move work across a visual board.</small></div></div>
+        <div class="story-point"><span class="point-icon">✓</span><div><strong>Finish with confidence</strong><small>Track progress without the noise.</small></div></div>
+      </div>
+      <div class="story-foot"><span>Made for focused work</span><span>TaskFlow · v2.0</span></div>
+    </section>
+
+    <section class="form-panel" aria-label="Account access">
+      <div class="mobile-brand"><img src="/static/taskflow-logo.png" alt=""><span>TaskFlow</span></div>
+      <div class="form-heading">
+        <div class="form-kicker">YOUR PERSONAL WORKSPACE</div>
+        <h2 id="form-title">Welcome back</h2>
+        <p id="form-subtitle">Sign in to pick up where you left off.</p>
+      </div>
+      <div class="auth-tabs" role="tablist" aria-label="Account action">
+        <button class="auth-tab active" id="login-tab" type="button" role="tab" aria-selected="true">Sign in</button>
+        <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false">Create account</button>
+      </div>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <label for="login-email">Email address</label>
+        <input id="login-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <div class="label-row"><label for="login-password">Password</label></div>
+        <input id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+        <button class="submit-button" id="login-button" type="submit"><span>Sign in to TaskFlow</span><span aria-hidden="true">→</span></button>
+      </form>
+
+      <form id="register-form" class="auth-form hidden" novalidate>
+        <label for="register-name">Your name</label>
+        <input id="register-name" name="name" type="text" placeholder="e.g. Ayesha Khan" autocomplete="name" minlength="2" maxlength="100" required>
+        <label for="register-email">Email address</label>
+        <input id="register-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <label for="register-password">Create a password</label>
+        <input id="register-password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" maxlength="128" required>
+        <button class="submit-button" id="register-button" type="submit"><span>Create your workspace</span><span aria-hidden="true">→</span></button>
+      </form>
+
+      <div class="privacy-note"><span class="lock-icon">⌑</span><span>Your tasks are private to your account. Sign in securely to continue.</span></div>
+      <div class="form-footer">By continuing, you agree to use TaskFlow responsibly and keep your account credentials private.</div>
+    </section>
+  </main>
+  <script src="/static/login.js" defer></script>
+</body>
+</html>

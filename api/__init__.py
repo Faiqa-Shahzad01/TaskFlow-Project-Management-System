@@ -1,0 +1,1 @@
+"""Serverless entry point package."""

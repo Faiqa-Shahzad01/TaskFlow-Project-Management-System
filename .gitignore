@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+instance/*
+!instance/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+
+# Build / editor / OS files
+build/
+dist/
+*.egg-info/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local exports and temporary files
+*.csv
+*.log
+
+# Frontend dependencies and build files
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+.vercel/
+**/.vercel/
+out/
+coverage/
+
+# Local uploaded files and generated data
+uploads/
+**/uploads/
+*.log
+*.bak
+*.tmp
+
+# Additional local databases
+*.db
+*.sqlite
+*.sqlite3

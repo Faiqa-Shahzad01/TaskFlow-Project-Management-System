@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fc">
+  <meta name="description" content="A focused workspace to organise tasks, priorities, and progress.">
+  <title>TaskFlow — Workspace</title>
+  <link rel="icon" type="image/png" href="/static/taskflow-logo.png">
+  <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/dashboard" aria-label="TaskFlow home">
+        <img src="/static/taskflow-logo.png" alt="" class="brand-logo">
+        <span class="brand-copy"><strong>TaskFlow</strong><small>WORKSPACE</small></span>
+      </a>
+      <div class="workspace-switcher"><span class="workspace-mark">W</span><span><strong>My workspace</strong><small>Personal space</small></span><span class="switch-caret">⌄</span></div>
+      <nav class="sidebar-nav" aria-label="Task filters">
+        <div class="nav-caption">WORKSPACE</div>
+        <button class="nav-item active" data-filter="all"><span class="nav-symbol">▦</span><span>All tasks</span><b id="badge-all">0</b></button>
+        <button class="nav-item" data-filter="today"><span class="nav-symbol">◷</span><span>Due today</span><b id="badge-today">0</b></button>
+        <button class="nav-item" data-filter="upcoming"><span class="nav-symbol">↗</span><span>Upcoming</span><b id="badge-upcoming">0</b></button>
+        <button class="nav-item" data-filter="overdue"><span class="nav-symbol">!</span><span>Overdue</span><b id="badge-overdue">0</b></button>
+        <div class="nav-divider"></div>
+        <div class="nav-caption">BY STATUS</div>
+        <button class="nav-item" data-filter="todo"><span class="status-dot dot-todo"></span><span>To do</span><b id="badge-todo">0</b></button>
+        <button class="nav-item" data-filter="in_progress"><span class="status-dot dot-progress"></span><span>In progress</span><b id="badge-progress">0</b></button>
+        <button class="nav-item" data-filter="completed"><span class="status-dot dot-complete"></span><span>Completed</span><b id="badge-done">0</b></button>
+        <button class="nav-item" data-filter="urgent"><span class="status-dot dot-urgent"></span><span>Urgent priority</span><b id="badge-urgent">0</b></button>
+      </nav>
+      <section class="tag-section">
+        <div class="section-heading"><span class="nav-caption">YOUR TAGS</span><span class="tag-count" id="tag-count">0</span></div>
+        <div class="tag-list" id="tags-container"><span class="tag-empty">Tags appear as you create tasks.</span></div>
+      </section>
+      <div class="sidebar-footer">
+        <div class="privacy-chip"><span class="privacy-dot"></span><span>Private workspace</span><span class="privacy-lock">⌑</span></div>
+        <div class="profile-card">
+          <div class="profile-avatar" id="user-avatar">T</div>
+          <div class="profile-copy"><strong id="user-name-text">TaskFlow user</strong><small id="user-email-text">Your account</small></div>
+          <button class="logout-button" id="logout-button" type="button" title="Sign out" aria-label="Sign out">↗</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><span>Workspace</span><i>/</i><strong id="breadcrumb-title">All tasks</strong></div>
+        </div>
+        <div class="topbar-tools">
+          <label class="search-field"><span>⌕</span><input id="search-input" type="search" placeholder="Search tasks…" autocomplete="off"><kbd>/</kbd></label>
+          <button class="icon-button" id="export-button" type="button" title="Export tasks as CSV" aria-label="Export tasks as CSV">⇩</button>
+          <div class="top-avatar" id="top-avatar">T</div>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <div class="page-intro">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL WORKSPACE</div><h1 id="page-title">Your work, in flow.</h1><p>Make space for focused work. Keep every next step in view.</p></div>
+          <div class="intro-right"><div class="today-label">TODAY</div><div class="today-date" id="today-date">—</div><button class="primary-button" id="new-task-button" type="button"><span>＋</span> New task</button></div>
+        </div>
+
+        <section class="stats-grid" aria-label="Task statistics">
+          <article class="stat-card stat-total"><div class="stat-top"><span>Total tasks</span><span class="stat-icon">▦</span></div><div class="stat-value" id="stat-total">0</div><div class="stat-foot"><span class="stat-foot-dot blue-dot"></span>Across your workspace</div></article>
+          <article class="stat-card stat-progress"><div class="stat-top"><span>In progress</span><span class="stat-icon">◷</span></div><div class="stat-value" id="stat-progress">0</div><div class="stat-foot"><span class="stat-foot-dot amber-dot"></span>Work moving forward</div></article>
+          <article class="stat-card stat-completed"><div class="stat-top"><span>Completed</span><span class="stat-icon">✓</span></div><div class="stat-value" id="stat-completed">0</div><div class="stat-foot"><span id="stat-rate">0% completion rate</span></div></article>
+          <article class="stat-card stat-overdue"><div class="stat-top"><span>Overdue</span><span class="stat-icon">!</span></div><div class="stat-value" id="stat-overdue">0</div><div class="stat-foot"><span class="stat-foot-dot red-dot"></span>Needs your attention</div></article>
+        </section>
+
+        <section class="insight-grid" aria-label="Workspace insights">
+          <article class="insight-card progress-card">
+            <div class="insight-heading"><div><span class="eyebrow">WORKLOAD OVERVIEW</span><h2>Progress at a glance</h2></div><span class="insight-symbol">◒</span></div>
+            <div class="progress-summary"><div class="progress-ring" id="progress-ring"><div><strong id="ring-rate">0%</strong><small>complete</small></div></div><div class="progress-breakdown"><div class="breakdown-row"><span><i class="legend-dot legend-todo"></i>To do</span><strong id="breakdown-todo">0</strong></div><div class="breakdown-row"><span><i class="legend-dot legend-doing"></i>In progress</span><strong id="breakdown-progress">0</strong></div><div class="breakdown-row"><span><i class="legend-dot legend-done"></i>Completed</span><strong id="breakdown-completed">0</strong></div></div></div>
+          </article>
+          <article class="insight-card deadlines-card">
+            <div class="insight-heading"><div><span class="eyebrow">COMING UP</span><h2>Next deadlines</h2></div><button class="text-button" id="view-upcoming" type="button">View all <span>→</span></button></div>
+            <div class="upcoming-list" id="upcoming-list"><div class="upcoming-empty">No upcoming deadlines. Add a due date to a task to see it here.</div></div>
+          </article>
+        </section>
+
+        <section class="tasks-section">
+          <div class="tasks-heading"><div><span class="eyebrow">TASK ORGANISER</span><h2 id="tasks-heading">Your tasks</h2><p id="tasks-subtitle">Move work forward, one clear step at a time.</p></div><div class="task-controls"><select id="priority-filter" aria-label="Filter by priority"><option value="">All priorities</option><option value="urgent">Urgent</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select><select id="sort-filter" aria-label="Sort tasks"><option value="position">Board order</option><option value="due">Due date</option><option value="priority">Priority</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select><div class="view-toggle" role="group" aria-label="Task view"><button class="view-button active" id="kanban-button" type="button" title="Board view" aria-label="Board view">▦</button><button class="view-button" id="list-button" type="button" title="List view" aria-label="List view">☷</button></div></div></div>
+          <div class="board-view" id="board-view">
+            <section class="board-column column-todo"><div class="column-heading"><div><span class="column-indicator todo-indicator"></span><h3>To do</h3></div><span class="column-count" id="col-todo-count">0</span></div><div class="task-stack" id="col-todo" data-status="todo"></div></section>
+            <section class="board-column column-progress"><div class="column-heading"><div><span class="column-indicator progress-indicator"></span><h3>In progress</h3></div><span class="column-count" id="col-progress-count">0</span></div><div class="task-stack" id="col-in_progress" data-status="in_progress"></div></section>
+            <section class="board-column column-completed"><div class="column-heading"><div><span class="column-indicator complete-indicator"></span><h3>Completed</h3></div><span class="column-count" id="col-done-count">0</span></div><div class="task-stack" id="col-completed" data-status="completed"></div></section>
+          </div>
+          <div class="list-view hidden" id="list-view"><div class="list-header"><span>Task</span><span>Priority</span><span>Status</span><span>Tag</span><span>Due date</span><span>Actions</span></div><div id="list-rows"></div></div>
+        </section>
+        <footer class="page-footer"><span>TaskFlow <b>·</b> Make progress visible.</span><span>Keyboard shortcut <kbd>N</kbd> new task <b>·</b> <kbd>/</kbd> search</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="task-modal" aria-hidden="true">
+    <section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading"><div><span class="eyebrow">TASK DETAILS</span><h2 id="modal-title">Create a task</h2><p>Give the next step a clear name and a place to start.</p></div><button class="modal-close" id="modal-close" type="button" aria-label="Close dialog">×</button></div>
+      <form id="task-form">
+        <div class="form-field"><label for="task-title">Task title <span>*</span></label><input id="task-title" name="title" type="text" maxlength="200" placeholder="e.g. Prepare the product launch plan" required></div>
+        <div class="form-field"><label for="task-description">Description</label><textarea id="task-description" name="description" rows="3" maxlength="5000" placeholder="Add a little context, notes, or the definition of done…"></textarea></div>
+        <div class="form-two"><div class="form-field"><label for="task-priority">Priority</label><select id="task-priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="urgent">Urgent</option></select></div><div class="form-field"><label for="task-status">Status</label><select id="task-status"><option value="todo">To do</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select></div></div>
+        <div class="form-two"><div class="form-field"><label for="task-tag">Tag</label><input id="task-tag" type="text" maxlength="50" placeholder="e.g. Design, Research"></div><div class="form-field"><label for="task-due">Due date</label><input id="task-due" type="date"></div></div>
+        <div class="form-actions"><button class="secondary-button" id="cancel-task" type="button">Cancel</button><button class="primary-button" id="save-task" type="submit">Create task</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="/static/dashboard.js" defer></script>
+</body>
+</html>
