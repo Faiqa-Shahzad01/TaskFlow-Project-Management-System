@@ -192,3 +192,32 @@ MIT. See [LICENSE](LICENSE).
 
 **Faiqa Shahzad**  
 GitHub: <https://github.com/Faiqa-Shahzad01>
+
+---
+
+# 📸 Application Screenshots
+
+## Dashboard Overview
+![TaskFlow Dashboard](screenshots/dashboard-overview.png)
+
+## Upcoming Deadlines
+![Upcoming Deadlines](screenshots/upcoming-deadlines.png)
+
+## Workspace Status
+![Workspace Status](screenshots/workspace-status.png)
+
+## Workspace Tags
+![Workspace Tags](screenshots/workspace-tags.png)
+
+## Kanban Task Organizer
+![Task Organizer](screenshots/task-organizer.png)
+
+## Task List
+![Task List](screenshots/task-list.png)
+
+## Login
+![Login Page](screenshots/login.png)
+
+## Registration
+![Registration Page](screenshots/register.png)
+
